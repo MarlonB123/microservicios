@@ -1,0 +1,25 @@
+{
+  "family": "ms-java",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "ms-java",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/ms-java:latest",
+      "portMappings": [{ "containerPort": 8002, "protocol": "tcp" }],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ms-java",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ms-java",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

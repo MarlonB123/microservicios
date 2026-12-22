@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+
+  python-service:
+    build: ./python-service
+    container_name: python-auth
+    ports:
+      - "8001:8001"
+    volumes:
+      - python-data:/app
+
+  java-service:
+    build: ./java-service
+    container_name: java-appointments
+    ports:
+      - "8002:8002"
+    volumes:
+      - java-data:/app
+
+  go-service:
+    build: ./go-service
+    container_name: go-plans
+    ports:
+      - "8003:8003"
+    volumes:
+      - go-data:/app
+
+  react-app:
+    build: ./react-app
+    container_name: react-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - python-service
+      - java-service
+      - go-service
+
+volumes:
+  python-data:
+  java-data:
+  go-data:

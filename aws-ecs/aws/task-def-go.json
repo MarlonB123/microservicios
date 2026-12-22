@@ -1,0 +1,25 @@
+{
+  "family": "ms-go",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "ms-go",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/ms-go:latest",
+      "portMappings": [{ "containerPort": 8003, "protocol": "tcp" }],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ms-go",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ms-go",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

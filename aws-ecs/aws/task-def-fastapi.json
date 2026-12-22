@@ -1,0 +1,25 @@
+{
+  "family": "ms-fastapi",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "ms-fastapi",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/ms-fastapi:latest",
+      "portMappings": [{ "containerPort": 8001, "protocol": "tcp" }],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ms-fastapi",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ms-fastapi",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
